@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaMind - AI Marketing Pipeline</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #edeee8;
+            --surface: #fafaf7;
+            --surface-alt: #f2f2ed;
+            --border: #ddd9d0;
+            --border-light: #e8e5de;
+            --text-primary: #1a2e1a;
+            --text-secondary: #3d5a3d;
+            --text-muted: #7a8f7a;
+            --accent: #2d8a4e;
+            --accent-dark: #1e6b3a;
+            --accent-light: #e8f5ec;
+            --accent-border: #b2d8bf;
+            --success-bg: #e8f5ec;
+            --success: #1e6b3a;
+            --warning-bg: #fef9e7;
+            --warning: #a67c00;
+            --error-bg: #fef2f2;
+            --error: #c53030;
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.06);
+            --shadow-lg: 0 8px 24px rgba(0,0,0,0.08);
+            --radius: 14px;
+            --radius-sm: 10px;
+        }
+
+        body {
+            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text-primary);
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── Header ── */
+        header {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 0 2.5rem;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .logo .dot {
+            width: 10px;
+            height: 10px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .logo span {
+            font-weight: 400;
+            color: var(--text-muted);
+            font-size: 1.15rem;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        /* ── Layout ── */
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2rem 2rem 4rem;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 2.5rem 1rem 2rem;
+        }
+
+        .hero h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .hero p {
+            font-size: 1rem;
+            color: var(--text-muted);
+            max-width: 520px;
+            margin: 0 auto;
+            line-height: 1.5;
+        }
+
+        /* ── Cards ── */
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+            transition: box-shadow 0.2s, transform 0.2s;
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        .card-body { padding: 1.75rem; }
+
+        /* ── Pipeline Input ── */
+        .pipeline-section {
+            margin-bottom: 2rem;
+        }
+
+        .pipeline-input {
+            display: flex;
+            gap: 0.75rem;
+            align-items: stretch;
+        }
+
+        .pipeline-input input {
+            flex: 1;
+            padding: 0.85rem 1.15rem;
+            background: var(--surface-alt);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .pipeline-input input::placeholder { color: var(--text-muted); }
+
+        .pipeline-input input:focus {
+            border-color: var(--accent);
+            background: var(--surface);
+            box-shadow: 0 0 0 3px rgba(79,110,247,0.1);
+        }
+
+        /* ── Buttons ── */
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-dark);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 14px rgba(79,110,247,0.3);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--text-secondary);
+            border: 1.5px solid var(--border);
+        }
+
+        .btn-ghost:hover {
+            background: var(--surface-alt);
+            border-color: var(--text-muted);
+        }
+
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.8rem;
+        }
+
+        /* ── Spinner ── */
+        .spinner {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            border: 2.5px solid rgba(255,255,255,0.35);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+            vertical-align: middle;
+        }
+
+        .spinner-dark {
+            border-color: var(--border);
+            border-top-color: var(--accent);
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* ── Status / Result ── */
+        .status-bar {
+            margin-top: 1.5rem;
+            display: none;
+        }
+
+        .status-bar.active { display: block; }
+
+        .status-loading {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1.15rem 1.25rem;
+            background: var(--accent-light);
+            border: 1px solid var(--accent-border);
+            border-radius: var(--radius-sm);
+            color: var(--accent-dark);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .result-card {
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-md);
+        }
+
+        .result-header {
+            background: linear-gradient(135deg, #2d8a4e 0%, #1a6b45 100%);
+            color: white;
+            padding: 1.5rem 1.75rem;
+        }
+
+        .result-header h3 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .result-header .result-meta {
+            font-size: 0.85rem;
+            opacity: 0.8;
+            font-weight: 400;
+        }
+
+        .result-body { padding: 1.5rem 1.75rem; }
+
+        .result-analytics {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .result-persona-card {
+            background: var(--surface-alt);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-sm);
+            padding: 1.1rem 0.75rem;
+            text-align: center;
+        }
+
+        .result-persona-card .persona-name {
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 0.65rem;
+        }
+
+        .result-persona-card .persona-stats {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+
+        .result-persona-card .stat-value {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            display: block;
+        }
+
+        .result-persona-card .stat-label {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            margin-top: 0.1rem;
+            display: block;
+        }
+
+        .result-summary {
+            background: var(--accent-light);
+            border: 1px solid var(--accent-border);
+            border-radius: var(--radius-sm);
+            padding: 1.25rem 1.35rem;
+        }
+
+        .result-summary .summary-label {
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 0.5rem;
+        }
+
+        .result-summary p {
+            font-size: 0.88rem;
+            line-height: 1.65;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        .result-error {
+            background: var(--error-bg);
+            border: 1px solid #fecaca;
+            border-radius: var(--radius-sm);
+            padding: 1.15rem 1.25rem;
+            color: var(--error);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* ── Two-column grid ── */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+            margin-bottom: 2rem;
+        }
+
+        /* ── Section Headers ── */
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .section-header h2 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .section-count {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            background: var(--surface-alt);
+            padding: 0.2rem 0.65rem;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+        }
+
+        /* ── Campaign Cards ── */
+        .campaigns-grid {
+            display: grid;
+            gap: 0.75rem;
+        }
+
+        .campaign-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 1.15rem 1.35rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .campaign-card:hover {
+            border-color: var(--accent);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-1px);
+        }
+
+        .campaign-card h3 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.3rem;
+        }
+
+        .campaign-meta {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .campaign-arrow {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            transition: transform 0.2s;
+        }
+
+        .campaign-card:hover .campaign-arrow {
+            transform: translateX(3px);
+            color: var(--accent);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.15rem 0.55rem;
+            border-radius: 6px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .badge-sent { background: var(--success-bg); color: var(--success); }
+        .badge-draft { background: var(--warning-bg); color: var(--warning); }
+
+        /* ── Detail Panel ── */
+        .detail-panel {
+            display: none;
+            margin-bottom: 2rem;
+        }
+
+        .detail-panel.active { display: block; }
+
+        .detail-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.25rem;
+        }
+
+        .detail-header h2 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .detail-close {
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            transition: all 0.2s;
+        }
+
+        .detail-close:hover {
+            background: var(--border);
+            color: var(--text-primary);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 0.25rem;
+            margin-bottom: 1.5rem;
+            background: var(--surface-alt);
+            padding: 0.3rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-light);
+            width: fit-content;
+        }
+
+        .tab {
+            padding: 0.5rem 1.1rem;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .tab:hover { color: var(--text-secondary); }
+
+        .tab.active {
+            background: var(--surface);
+            color: var(--accent);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        /* ── Newsletter cards ── */
+        .newsletter-card {
+            background: var(--surface-alt);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-sm);
+            padding: 1.35rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .newsletter-card h4 {
+            color: var(--accent);
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 0.4rem;
+        }
+
+        .newsletter-card .subject {
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 0.65rem;
+            color: var(--text-primary);
+        }
+
+        .newsletter-card .body {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            white-space: pre-wrap;
+            line-height: 1.6;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        /* ── Analytics in detail view ── */
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .metric-card {
+            background: var(--surface-alt);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-sm);
+            padding: 1.15rem;
+            text-align: center;
+        }
+
+        .metric-card .value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .metric-card .label {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            margin-top: 0.2rem;
+            text-transform: capitalize;
+        }
+
+        .ai-label {
+            font-size: 0.65rem;
+            color: var(--accent);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 0.5rem;
+        }
+
+        .ai-summary {
+            background: var(--accent-light);
+            border: 1px solid var(--accent-border);
+            border-radius: var(--radius-sm);
+            padding: 1.25rem 1.35rem;
+            white-space: pre-wrap;
+            font-size: 0.88rem;
+            line-height: 1.65;
+            color: var(--text-secondary);
+        }
+
+        /* ── Optimize section ── */
+        .optimize-panel .card-body {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+        }
+
+        .optimize-info { flex: 1; }
+
+        .optimize-info h2 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.35rem;
+        }
+
+        .optimize-info p {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .optimize-result {
+            margin-top: 1.25rem;
+            white-space: pre-wrap;
+            font-size: 0.88rem;
+            line-height: 1.65;
+            display: none;
+            color: var(--text-secondary);
+            background: var(--surface-alt);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-sm);
+            padding: 1.25rem 1.35rem;
+        }
+
+        .optimize-result.active { display: block; }
+
+        /* ── Blog content ── */
+        .blog-content {
+            white-space: pre-wrap;
+            font-size: 0.92rem;
+            line-height: 1.7;
+            max-height: 400px;
+            overflow-y: auto;
+            background: var(--surface-alt);
+            padding: 1.35rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-light);
+            color: var(--text-secondary);
+        }
+
+        .outline-list {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 1.25rem;
+        }
+
+        .outline-list li {
+            padding: 0.6rem 1rem;
+            background: var(--surface-alt);
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            margin-bottom: 0.4rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .outline-list li::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: var(--accent);
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        /* ── Empty state ── */
+        .empty-state {
+            text-align: center;
+            padding: 2.5rem 1rem;
+            color: var(--text-muted);
+        }
+
+        .empty-state .empty-icon {
+            font-size: 2rem;
+            margin-bottom: 0.75rem;
+            opacity: 0.4;
+        }
+
+        .empty-state p {
+            font-size: 0.9rem;
+        }
+
+        /* ── Variants & Revisions ── */
+        .variant-section {
+            margin-top: 1.5rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .variant-section h4 {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 0.75rem;
+        }
+
+        .title-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .title-option {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.85rem 1rem;
+            background: var(--surface-alt);
+            border: 1.5px solid var(--border-light);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .title-option:hover {
+            border-color: var(--accent);
+        }
+
+        .title-option.selected {
+            border-color: var(--accent);
+            background: var(--accent-light);
+        }
+
+        .title-option .option-radio {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            border: 2px solid var(--border);
+            flex-shrink: 0;
+            transition: all 0.2s;
+        }
+
+        .title-option.selected .option-radio {
+            border-color: var(--accent);
+            background: var(--accent);
+            box-shadow: inset 0 0 0 3px var(--accent-light);
+        }
+
+        .title-option .option-text {
+            flex: 1;
+        }
+
+        .title-option .option-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .title-option .option-angle {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 0.15rem;
+        }
+
+        .revision-form {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.75rem;
+        }
+
+        .revision-form input {
+            flex: 1;
+            padding: 0.6rem 0.85rem;
+            background: var(--surface);
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.85rem;
+            color: var(--text-primary);
+            outline: none;
+        }
+
+        .revision-form input:focus {
+            border-color: var(--accent);
+        }
+
+        .revision-form input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .revision-badge {
+            display: inline-block;
+            font-size: 0.65rem;
+            font-weight: 600;
+            color: var(--accent);
+            background: var(--accent-light);
+            padding: 0.15rem 0.45rem;
+            border-radius: 4px;
+            margin-left: 0.4rem;
+            vertical-align: middle;
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 768px) {
+            main { padding: 1.25rem; }
+            header { padding: 0 1.25rem; }
+            .pipeline-input { flex-direction: column; }
+            .result-analytics { grid-template-columns: 1fr; }
+            .grid-2 { grid-template-columns: 1fr; }
+            .optimize-panel .card-body { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <span class="dot"></span>
+            NovaMind <span>Pipeline</span>
+        </div>
+        <div class="header-actions">
+            <button class="btn btn-ghost btn-sm" onclick="loadCampaigns()">Refresh</button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero -->
+        <div class="hero">
+            <h1>AI Marketing Pipeline</h1>
+            <p>Generate blog content, distribute personalized newsletters, and analyze engagement — all in one click.</p>
+        </div>
+
+        <!-- Pipeline Trigger -->
+        <div class="pipeline-section">
+            <div class="card">
+                <div class="card-body">
+                    <div class="pipeline-input">
+                        <input type="text" id="topicInput" placeholder="Enter a blog topic, e.g. 'AI in creative automation'" />
+                        <button class="btn btn-primary" id="runBtn" onclick="runPipeline()">Generate & Send</button>
+                    </div>
+                    <div class="status-bar" id="statusBar"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Campaign Detail Panel -->
+        <div class="detail-panel" id="detailPanel">
+            <div class="card">
+                <div class="card-body">
+                    <div class="detail-header">
+                        <h2 id="detailTitle"></h2>
+                        <button class="detail-close" onclick="closeDetail()">&times;</button>
+                    </div>
+                    <div class="tabs">
+                        <button class="tab active" onclick="switchTab('blog')">Blog</button>
+                        <button class="tab" onclick="switchTab('newsletters')">Newsletters</button>
+                        <button class="tab" onclick="switchTab('analytics')">Analytics</button>
+                    </div>
+                    <div class="tab-content active" id="tab-blog"></div>
+                    <div class="tab-content" id="tab-newsletters"></div>
+                    <div class="tab-content" id="tab-analytics"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Two-column: Optimize + History -->
+        <div class="grid-2">
+            <!-- Optimization -->
+            <div class="optimize-panel card">
+                <div class="card-body" style="flex-direction: column;">
+                    <div class="optimize-info">
+                        <h2>Content Optimizer</h2>
+                        <p>Get AI-powered suggestions for your next campaign based on past performance.</p>
+                    </div>
+                    <button class="btn btn-primary" id="optimizeBtn" onclick="runOptimize()" style="align-self: flex-start; margin-top: 1rem;">Get Suggestions</button>
+                    <div class="optimize-result" id="optimizeResult"></div>
+                </div>
+            </div>
+
+            <!-- Quick Stats placeholder -->
+            <div class="card">
+                <div class="card-body" id="quickStats">
+                    <h2 style="font-size: 1.05rem; font-weight: 600; margin-bottom: 1rem;">Quick Stats</h2>
+                    <div id="quickStatsContent">
+                        <div class="empty-state">
+                            <p>Run a campaign to see stats</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Campaigns List -->
+        <div class="section">
+            <div class="section-header">
+                <h2>Campaign History</h2>
+                <span class="section-count" id="campaignCount">0 campaigns</span>
+            </div>
+            <div class="campaigns-grid" id="campaignsGrid">
+                <div class="empty-state">
+                    <div class="empty-icon">&#9672;</div>
+                    <p>No campaigns yet. Enter a topic above to run your first pipeline.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        async function runPipeline() {
+            const topic = document.getElementById('topicInput').value.trim();
+            if (!topic) return;
+
+            const btn = document.getElementById('runBtn');
+            const status = document.getElementById('statusBar');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner"></span> Running...';
+            status.className = 'status-bar active';
+            status.innerHTML = '<div class="status-loading"><span class="spinner spinner-dark"></span> Generating content, distributing newsletters, and collecting analytics...</div>';
+
+            try {
+                const resp = await fetch('/api/pipeline/run', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ topic }),
+                });
+                const data = await resp.json();
+
+                if (!resp.ok) throw new Error(data.detail || 'Pipeline failed');
+
+                const analyticsHtml = data.analytics.map(a => `
+                    <div class="result-persona-card">
+                        <div class="persona-name">${a.persona.replace(/_/g, ' ')}</div>
+                        <div class="persona-stats">
+                            <div class="stat">
+                                <span class="stat-value">${a.open_rate}%</span>
+                                <span class="stat-label">Open Rate</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">${a.click_rate}%</span>
+                                <span class="stat-label">Click Rate</span>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+
+                status.innerHTML = `
+                    <div class="result-card">
+                        <div class="result-header">
+                            <h3>${escapeHtml(data.blog_title)}</h3>
+                            <div class="result-meta">Campaign #${data.campaign_id} &middot; ${data.newsletters_sent} newsletters sent</div>
+                        </div>
+                        <div class="result-body">
+                            <div class="result-analytics">${analyticsHtml}</div>
+                            <div class="result-summary">
+                                <div class="summary-label">AI Performance Summary</div>
+                                <p>${escapeHtml(data.ai_summary)}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                document.getElementById('topicInput').value = '';
+                loadCampaigns();
+                loadQuickStats();
+            } catch (err) {
+                status.innerHTML = `<div class="result-error">${escapeHtml(err.message)}</div>`;
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Generate & Send';
+            }
+        }
+
+        async function loadCampaigns() {
+            try {
+                const resp = await fetch('/api/campaigns');
+                const campaigns = await resp.json();
+                const grid = document.getElementById('campaignsGrid');
+                document.getElementById('campaignCount').textContent = `${campaigns.length} campaign${campaigns.length !== 1 ? 's' : ''}`;
+
+                if (campaigns.length === 0) {
+                    grid.innerHTML = '<div class="empty-state"><div class="empty-icon">&#9672;</div><p>No campaigns yet. Enter a topic above to run your first pipeline.</p></div>';
+                    return;
+                }
+
+                grid.innerHTML = campaigns.map(c => `
+                    <div class="campaign-card" onclick="showDetail(${c.id})">
+                        <div>
+                            <h3>${escapeHtml(c.blog_title || c.topic)}</h3>
+                            <div class="campaign-meta">
+                                <span class="badge ${c.status === 'sent' ? 'badge-sent' : 'badge-draft'}">${c.status}</span>
+                                <span>${c.created_at}</span>
+                            </div>
+                        </div>
+                        <span class="campaign-arrow">&#8250;</span>
+                    </div>
+                `).join('');
+            } catch (err) {
+                console.error('Failed to load campaigns:', err);
+            }
+        }
+
+        async function loadQuickStats() {
+            try {
+                const resp = await fetch('/api/analytics');
+                const analytics = await resp.json();
+                const container = document.getElementById('quickStatsContent');
+
+                if (!analytics.length) {
+                    container.innerHTML = '<div class="empty-state"><p>Run a campaign to see stats</p></div>';
+                    return;
+                }
+
+                const totalCampaigns = new Set(analytics.map(a => a.campaign_id)).size;
+                const avgOpen = (analytics.reduce((s, a) => s + a.open_rate, 0) / analytics.length).toFixed(1);
+                const avgClick = (analytics.reduce((s, a) => s + a.click_rate, 0) / analytics.length).toFixed(1);
+                const bestPersona = analytics.reduce((best, a) => a.click_rate > best.click_rate ? a : best, analytics[0]);
+
+                container.innerHTML = `
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+                        <div class="metric-card">
+                            <div class="value">${totalCampaigns}</div>
+                            <div class="label">Campaigns</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="value">${avgOpen}%</div>
+                            <div class="label">Avg Open Rate</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="value">${avgClick}%</div>
+                            <div class="label">Avg Click Rate</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="value" style="font-size: 0.95rem;">${bestPersona.persona.replace(/_/g, ' ')}</div>
+                            <div class="label">Top Persona</div>
+                        </div>
+                    </div>
+                `;
+            } catch (err) {
+                console.error('Failed to load stats:', err);
+            }
+        }
+
+        async function showDetail(id) {
+            try {
+                const resp = await fetch(`/api/campaigns/${id}`);
+                const data = await resp.json();
+                const panel = document.getElementById('detailPanel');
+
+                document.getElementById('detailTitle').textContent = data.campaign.blog_title || data.campaign.topic;
+
+                // Blog tab
+                const outlineItems = (data.campaign.blog_outline || '').split('\n').filter(l => l.trim()).map(l =>
+                    `<li>${escapeHtml(l.replace(/^-\s*/, ''))}</li>`
+                ).join('');
+
+                // Title variants
+                const titleVariants = (data.variants || []).filter(v => v.variant_type === 'blog_title');
+                let titleOptionsHtml = '';
+                if (titleVariants.length > 0) {
+                    titleOptionsHtml = `
+                        <div class="variant-section">
+                            <h4>Title Options Generated</h4>
+                            <div class="title-options">
+                                ${titleVariants.map(v => `
+                                    <div class="title-option ${v.is_selected ? 'selected' : ''}" onclick="selectVariant(${v.id}, this)">
+                                        <div class="option-radio"></div>
+                                        <div class="option-text">
+                                            <div class="option-title">${escapeHtml(v.content)}</div>
+                                            <div class="option-angle">${escapeHtml(v.title || '')}</div>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `;
+                }
+
+                document.getElementById('tab-blog').innerHTML = `
+                    <h3 style="font-size: 0.95rem; font-weight: 600; margin-bottom: 0.75rem; color: var(--text-secondary);">Outline</h3>
+                    <ul class="outline-list">${outlineItems}</ul>
+                    <h3 style="font-size: 0.95rem; font-weight: 600; margin-bottom: 0.75rem; color: var(--text-secondary);">Draft</h3>
+                    <div class="blog-content">${escapeHtml(data.campaign.blog_draft || '')}</div>
+                    ${titleOptionsHtml}
+                `;
+
+                // Newsletters tab with revision forms
+                const nlRevisions = (data.variants || []).filter(v => v.variant_type === 'newsletter' && v.revision_of);
+
+                document.getElementById('tab-newsletters').innerHTML = data.newsletters.map(nl => {
+                    const revisions = nlRevisions.filter(v => v.persona === nl.persona);
+                    const revisionsHtml = revisions.length > 0 ? revisions.map(r => `
+                        <div style="margin-top: 0.75rem; padding: 0.85rem; background: var(--accent-light); border: 1px solid var(--accent-border); border-radius: 8px;">
+                            <div style="font-size: 0.7rem; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.35rem;">Revision</div>
+                            <div class="subject">${escapeHtml(r.title || '')}</div>
+                            <div class="body">${escapeHtml(r.content)}</div>
+                        </div>
+                    `).join('') : '';
+
+                    return `
+                        <div class="newsletter-card">
+                            <h4>${nl.persona.replace(/_/g, ' ')}${revisions.length > 0 ? '<span class="revision-badge">' + revisions.length + ' revision' + (revisions.length > 1 ? 's' : '') + '</span>' : ''}</h4>
+                            <div class="subject">${escapeHtml(nl.subject)}</div>
+                            <div class="body">${escapeHtml(nl.body)}</div>
+                            ${revisionsHtml}
+                            <div class="revision-form">
+                                <input type="text" id="revise-${nl.id}" placeholder="Suggest a revision, e.g. 'make it shorter' or 'add urgency'" />
+                                <button class="btn btn-primary btn-sm" onclick="reviseNewsletter(${nl.id}, '${nl.persona}')">Revise</button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                // Analytics tab
+                let analyticsHtml = '';
+                if (data.analytics && data.analytics.length > 0) {
+                    analyticsHtml += '<div class="analytics-grid">';
+                    for (const a of data.analytics) {
+                        analyticsHtml += `
+                            <div class="metric-card">
+                                <div class="value">${a.open_rate}%</div>
+                                <div class="label">${a.persona.replace(/_/g, ' ')} opens</div>
+                            </div>
+                            <div class="metric-card">
+                                <div class="value">${a.click_rate}%</div>
+                                <div class="label">${a.persona.replace(/_/g, ' ')} clicks</div>
+                            </div>
+                        `;
+                    }
+                    analyticsHtml += '</div>';
+
+                    if (data.ai_summary) {
+                        analyticsHtml += `
+                            <div class="ai-label">AI Performance Summary</div>
+                            <div class="ai-summary">${escapeHtml(data.ai_summary)}</div>
+                        `;
+                    }
+                } else {
+                    analyticsHtml = '<div class="empty-state"><p>No analytics data yet.</p></div>';
+                }
+                document.getElementById('tab-analytics').innerHTML = analyticsHtml;
+
+                panel.className = 'detail-panel active';
+                panel.dataset.campaignId = id;
+                switchTab('blog');
+                panel.scrollIntoView({ behavior: 'smooth' });
+            } catch (err) {
+                console.error('Failed to load detail:', err);
+            }
+        }
+
+        function closeDetail() {
+            document.getElementById('detailPanel').className = 'detail-panel';
+        }
+
+        function switchTab(name) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            // Find the tab button by matching text content
+            document.querySelectorAll('.tab').forEach(t => {
+                if (t.textContent.trim().toLowerCase() === name.toLowerCase()) t.classList.add('active');
+            });
+            document.getElementById(`tab-${name}`).classList.add('active');
+        }
+
+        async function runOptimize() {
+            const btn = document.getElementById('optimizeBtn');
+            const result = document.getElementById('optimizeResult');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner"></span> Analyzing...';
+            result.className = 'optimize-result';
+
+            try {
+                const resp = await fetch('/api/optimize', { method: 'POST' });
+                const data = await resp.json();
+                result.textContent = data.suggestions;
+                result.className = 'optimize-result active';
+            } catch (err) {
+                result.textContent = `Error: ${err.message}`;
+                result.className = 'optimize-result active';
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Get Suggestions';
+            }
+        }
+
+        async function selectVariant(variantId, el) {
+            await fetch('/api/select-variant', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ variant_id: variantId }),
+            });
+            el.closest('.title-options').querySelectorAll('.title-option').forEach(o => o.classList.remove('selected'));
+            el.classList.add('selected');
+        }
+
+        async function reviseNewsletter(newsletterId, persona) {
+            const input = document.getElementById(`revise-${newsletterId}`);
+            const feedback = input.value.trim();
+            if (!feedback) return;
+
+            const btn = input.nextElementSibling;
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner"></span>';
+
+            try {
+                const resp = await fetch('/api/revise-newsletter', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ newsletter_id: newsletterId, feedback }),
+                });
+                const data = await resp.json();
+                if (!resp.ok) throw new Error(data.detail || 'Revision failed');
+
+                // Reload the detail panel to show the revision
+                const campaignId = document.getElementById('detailPanel').dataset.campaignId;
+                if (campaignId) showDetail(parseInt(campaignId));
+                input.value = '';
+            } catch (err) {
+                alert('Revision failed: ' + err.message);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Revise';
+            }
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Init
+        loadCampaigns();
+        loadQuickStats();
+    </script>
+</body>
+</html>
