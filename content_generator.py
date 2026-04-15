@@ -45,13 +45,20 @@ _TITLE_LOWER = {"in", "of", "for", "and", "the", "a", "an", "to", "with", "on", 
 
 
 def _smart_title(text: str) -> str:
-    """Title-case that preserves acronyms like AI, API, CRM."""
+    """Title-case that preserves acronyms like AI, API, CRM and handles hyphens."""
+    def _title_word(w):
+        upper = w.upper()
+        if upper in _TITLE_KEEP:
+            return upper
+        return w.capitalize()
+
     words = text.split()
     result = []
     for i, w in enumerate(words):
-        upper = w.upper()
-        if upper in _TITLE_KEEP:
-            result.append(upper)
+        if "-" in w:
+            result.append("-".join(_title_word(p) for p in w.split("-")))
+        elif w.upper() in _TITLE_KEEP:
+            result.append(w.upper())
         elif w.lower() in _TITLE_LOWER and i != 0:
             result.append(w.lower())
         else:

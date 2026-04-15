@@ -386,16 +386,16 @@
                 status.className = 'status-bar';
                 const aHtml = data.analytics.map(a => `
                     <div class="result-persona-card">
-                        <div class="persona-name">${a.persona.replace(/_/g, ' ')}</div>
+                        <div class="persona-name">${formatPersona(a.persona)}</div>
                         <div class="persona-stats">
                             <div><span class="stat-value">${a.open_rate}%</span><span class="stat-label">Opens</span></div>
                             <div><span class="stat-value">${a.click_rate}%</span><span class="stat-label">Clicks</span></div>
                         </div>
                     </div>`).join('');
                 rc.innerHTML = `<div class="result-inner">
-                    <div class="result-header"><h3>${esc(data.blog_title)}</h3><div class="result-meta">Campaign #${data.campaign_id} · ${data.newsletters_sent} newsletters sent</div></div>
+                    <div class="result-header"><h3>${esc(formatTopic(data.blog_title))}</h3><div class="result-meta">Campaign #${data.campaign_id} · ${data.newsletters_sent} newsletters sent</div></div>
                     <div class="result-body"><div class="result-analytics">${aHtml}</div>
-                    <div class="result-summary"><div class="summary-label">AI Performance Summary</div><p>${esc(data.ai_summary)}</p></div></div></div>`;
+                    <div class="result-summary"><div class="summary-label">AI Performance Summary</div><div>${renderMd(data.ai_summary)}</div></div></div></div>`;
                 rc.className = 'cell cell-result active';
                 document.getElementById('topicInput').value = '';
                 loadCampaigns(); loadQuickStats();
@@ -413,7 +413,7 @@
                 if (!c.length) { grid.innerHTML = '<div class="empty-state">No campaigns yet. Enter a topic above to get started.</div>'; return; }
                 grid.innerHTML = c.map(x => `
                     <div class="campaign-row" onclick="showDetail(${x.id})">
-                        <div><h3>${esc(x.blog_title || x.topic)}</h3><div class="campaign-meta"><span class="badge ${x.status==='sent'?'badge-sent':'badge-draft'}">${x.status}</span><span>${x.created_at}</span></div></div>
+                        <div><h3>${esc(formatTopic(x.blog_title || x.topic))}</h3><div class="campaign-meta"><span class="badge ${x.status==='sent'?'badge-sent':'badge-draft'}">${x.status}</span><span>${x.created_at}</span></div></div>
                         <span class="campaign-arrow">&#8250;</span>
                     </div>`).join('');
             } catch (e) { console.error(e); }
@@ -433,7 +433,7 @@
                     <div class="metric-card"><div class="value">${total}</div><div class="label">Campaigns</div></div>
                     <div class="metric-card"><div class="value">${avgO}%</div><div class="label">Avg Opens</div></div>
                     <div class="metric-card"><div class="value">${avgC}%</div><div class="label">Avg Clicks</div></div>
-                    <div class="metric-card"><div class="value" style="font-size:0.85rem">${best.persona.replace(/_/g,' ')}</div><div class="label">Top Persona</div></div>
+                    <div class="metric-card"><div class="value" style="font-size:0.85rem">${formatPersona(best.persona)}</div><div class="label">Top Persona</div></div>
                 </div>`;
             } catch (e) { console.error(e); }
         }
@@ -443,7 +443,7 @@
                 const resp = await fetch(`/api/campaigns/${id}`);
                 const data = await resp.json();
                 const panel = document.getElementById('detailPanel');
-                document.getElementById('detailTitle').textContent = data.campaign.blog_title || data.campaign.topic;
+                document.getElementById('detailTitle').textContent = formatTopic(data.campaign.blog_title || data.campaign.topic);
                 const ol = (data.campaign.blog_outline||'').split('\n').filter(l=>l.trim()).map(l=>`<li>${esc(l.replace(/^-\s*/,''))}</li>`).join('');
                 const tv = (data.variants||[]).filter(v=>v.variant_type==='blog_title');
                 let tvHtml = '';
@@ -459,7 +459,7 @@
                     const rHtml = revs.map(r=>`<div style="margin-top:0.5rem;padding:0.65rem;background:var(--accent-soft);border:1px solid rgba(124,107,245,0.15);border-radius:8px;">
                         <div style="font-size:0.55rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.2rem;">Revision</div>
                         <div class="subject">${esc(r.title||'')}</div><div class="body">${esc(r.content)}</div></div>`).join('');
-                    return `<div class="newsletter-card"><h4>${nl.persona.replace(/_/g,' ')}${revs.length?'<span class="revision-badge">'+revs.length+' rev</span>':''}</h4>
+                    return `<div class="newsletter-card"><h4>${formatPersona(nl.persona)}${revs.length?'<span class="revision-badge">'+revs.length+' rev</span>':''}</h4>
                         <div class="subject">${esc(nl.subject)}</div><div class="body">${esc(nl.body)}</div>${rHtml}
                         <div class="revision-form"><input type="text" id="revise-${nl.id}" placeholder="Suggest a revision..." /><button class="btn btn-primary btn-sm" onclick="reviseNewsletter(${nl.id},'${nl.persona}')">Revise</button></div></div>`;
                 }).join('');
@@ -467,9 +467,9 @@
                 let aH = '';
                 if (data.analytics?.length) {
                     aH = '<div class="analytics-grid">' + data.analytics.map(a=>`
-                        <div class="metric-card"><div class="value">${a.open_rate}%</div><div class="label">${a.persona.replace(/_/g,' ')} opens</div></div>
-                        <div class="metric-card"><div class="value">${a.click_rate}%</div><div class="label">${a.persona.replace(/_/g,' ')} clicks</div></div>`).join('') + '</div>';
-                    if (data.ai_summary) aH += `<div class="ai-label">AI Performance Summary</div><div class="ai-summary">${esc(data.ai_summary)}</div>`;
+                        <div class="metric-card"><div class="value">${a.open_rate}%</div><div class="label">${formatPersona(a.persona)} Opens</div></div>
+                        <div class="metric-card"><div class="value">${a.click_rate}%</div><div class="label">${formatPersona(a.persona)} Clicks</div></div>`).join('') + '</div>';
+                    if (data.ai_summary) aH += `<div class="ai-label">AI Performance Summary</div><div class="ai-summary">${renderMd(data.ai_summary)}</div>`;
                 } else { aH = '<div class="empty-state">No analytics yet.</div>'; }
                 document.getElementById('tab-analytics').innerHTML = aH;
                 panel.className = 'cell cell-detail active';
@@ -490,7 +490,7 @@
         async function runOptimize() {
             const btn = document.getElementById('optimizeBtn'), r = document.getElementById('optimizeResult');
             btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Analyzing...'; r.className = 'optimize-result';
-            try { const resp = await fetch('/api/optimize',{method:'POST'}); const d = await resp.json(); r.textContent = d.suggestions; r.className = 'optimize-result active'; }
+            try { const resp = await fetch('/api/optimize',{method:'POST'}); const d = await resp.json(); r.innerHTML = renderMd(d.suggestions); r.className = 'optimize-result active'; }
             catch (e) { r.textContent = `Error: ${e.message}`; r.className = 'optimize-result active'; }
             finally { btn.disabled = false; btn.textContent = 'Get Suggestions'; }
         }
@@ -516,6 +516,39 @@
         }
 
         function esc(t) { const d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+
+        const TITLE_KEEP = new Set(['AI','API','CRM','SaaS','ROI','UX','UI','SEO','B2B','B2C']);
+        const TITLE_LOWER = new Set(['in','of','for','and','the','a','an','to','with','on','at','by','or']);
+
+        function formatTopic(str) {
+            return str.split(/[\s]+/).map((w, i) => {
+                // Handle hyphenated words like "ai-powered" → "AI-Powered"
+                if (w.includes('-')) {
+                    return w.split('-').map((part, j) => {
+                        const up = part.toUpperCase();
+                        if (TITLE_KEEP.has(up)) return up;
+                        return part.charAt(0).toUpperCase() + part.slice(1).toLowerCase();
+                    }).join('-');
+                }
+                const up = w.toUpperCase();
+                if (TITLE_KEEP.has(up)) return up;
+                if (i !== 0 && TITLE_LOWER.has(w.toLowerCase())) return w.toLowerCase();
+                return w.charAt(0).toUpperCase() + w.slice(1).toLowerCase();
+            }).join(' ');
+        }
+
+        function formatPersona(str) {
+            return str.replace(/_/g, ' ').split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+        }
+
+        function renderMd(text) {
+            return esc(text)
+                .replace(/^### (.+)$/gm, '<h4 style="margin:0.8rem 0 0.3rem;font-size:0.9rem;font-weight:600;">$1</h4>')
+                .replace(/^## (.+)$/gm, '<h3 style="margin:1rem 0 0.4rem;font-size:0.95rem;font-weight:600;">$1</h3>')
+                .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+                .replace(/\n/g, '<br>');
+        }
+
         loadCampaigns(); loadQuickStats();
     </script>
 </body>
